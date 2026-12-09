@@ -225,6 +225,8 @@ def normalize(raw: dict) -> dict:
         cc = post.get("clientCompanyPublic") or {}
         terms = post.get("contractTerms") or {}
         country = _dig(cc, "country", "name") if isinstance(cc.get("country"), dict) else cc.get("country")
+        hourly = terms.get("hourlyContractTerms") or {}
+        fixed = _num(_dig(terms, "fixedPriceContractTerms", "amount", "rawValue"))
         years = [int(y) for y in re.findall(r"\b(20[0-3]\d)-\d\d", json.dumps(raw.get("client_work_history") or ""))]
         spend = cr.get("spend_total")
         out.update({k: v for k, v in {
@@ -239,6 +241,8 @@ def normalize(raw: dict) -> dict:
             "client_country": country, "client_timezone": cc.get("timezone"), "client_id": cc.get("id"),
             "client_last_contract_year": max(years) if years else None,
             "job_type": (terms.get("contractType") or "").lower() or None,
+            "budget_min": _num(hourly.get("hourlyBudgetMin")) if hourly.get("hourlyBudgetMin") is not None else fixed,
+            "budget_max": _num(hourly.get("hourlyBudgetMax")) if hourly.get("hourlyBudgetMax") is not None else fixed,
             "experience_level": (terms.get("experienceLevel") or "").lower() or None,
             "text": f"{_dig(post, 'content', 'title') or ''}\n{_dig(post, 'content', 'description') or ''}",
             "job_id": post.get("id"),
@@ -358,6 +362,8 @@ def assess(raw: dict, now: datetime | None = None) -> dict:
         warn.append((-12, f"{closed} closed jobs, no hires yet"))
     if activity_known and age is not None and 3 <= age < 7 and activity == 0:
         warn.append((-12, f"{age:.0f} days old and nobody interviewed yet"))
+    if activity_known and activity > 0 and age is not None and age >= 14 and hired == 0 and offered == 0:
+        warn.append((-10, f"Open {age:.0f} days and nobody hired yet"))
     if 8 <= iv < 15 and hired == 0 and offered == 0 and (age is None or age >= 4):
         warn.append((-10, f"{iv} interviewed, nobody hired yet"))
     if verified is False:

@@ -45,7 +45,8 @@ From the connector, use both calls when you can:
   (totalInvitedToInterview, invitesSent, totalHired, totalOffered), `client_record`
   (jobs_posted, jobs_with_hires, open_jobs, hire_rate_percent, feedback_count),
   `clientCompanyPublic` (country, timezone, id), `contractTerms` (contractType,
-  personsToHire), the full description, and `client_work_history`.
+  personsToHire, the hourly range or fixed amount), the full description, and
+  `client_work_history`.
 
 The get result has no posting date and may omit spend, so merge it with the search item.
 If only the job id is at hand, it carries the date: Upwork ids are snowflake ids, so the
@@ -102,6 +103,7 @@ read. A pasted post without them is not "no activity".
 | -14 | 5 or more jobs open at once and no hiring history (a whole team posted on day one). -8 if it has hired before. |
 | -12 | 2 to 4 closed jobs and no hires yet. |
 | -12 | 3 to 6 days old and nobody interviewed yet. |
+| -10 | 14 or more days old, some activity, and nobody hired. The 7 posts in the archive that filled closed a median of about 7 days after posting; the slowest took 19. |
 | -10 | 8 to 14 interviewing and nobody hired after 4 days. |
 | -20 | Payment not verified. |
 | -8 | Latest contract in the work history is 2 or more years old (dormant account back with a big brief). |
