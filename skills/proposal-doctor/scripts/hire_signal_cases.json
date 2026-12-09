@@ -2,106 +2,431 @@
   {
     "name": "proven client interviewing on a fresh post",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-09T02:00:00Z", "proposals": 18, "interviewing": 3, "invites_sent": 0, "hired": 0, "offered": 0, "payment_verified": true, "client_spent": 42000, "client_jobs_posted": 12, "client_jobs_with_hires": 9, "client_open_jobs": 1, "client_country": "United States", "client_timezone": "America/Chicago", "job_type": "fixed", "budget_min": 2500, "budget_max": 2500, "experience_level": "expert", "text": "Add Stripe billing to our Next.js app." },
-    "expect": { "verdict": "live", "contains": ["Client is interviewing now (3)", "Hired on 9 of 11 closed jobs"] }
+    "job": {
+      "posted_at": "2026-12-09T02:00:00Z",
+      "proposals": 18,
+      "interviewing": 3,
+      "invites_sent": 0,
+      "hired": 0,
+      "offered": 0,
+      "payment_verified": true,
+      "client_spent": 42000,
+      "client_jobs_posted": 12,
+      "client_jobs_with_hires": 9,
+      "client_open_jobs": 1,
+      "client_country": "United States",
+      "client_timezone": "America/Chicago",
+      "job_type": "fixed",
+      "budget_min": 2500,
+      "budget_max": 2500,
+      "experience_level": "expert",
+      "text": "Add Stripe billing to our Next.js app."
+    },
+    "expect": {
+      "verdict": "live",
+      "contains": [
+        "Client is interviewing now (3)",
+        "Hired on 9 of 11 closed jobs"
+      ]
+    }
   },
   {
     "name": "brand-new verified client, posted three hours ago",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-09T09:00:00Z", "proposals": 6, "interviewing": 0, "hired": 0, "offered": 0, "payment_verified": true, "client_jobs_posted": 1, "client_jobs_with_hires": 0, "client_open_jobs": 1, "client_country": "Germany", "client_timezone": "Europe/Berlin", "text": "Fix the checkout flow in our Next.js 15 store; spec and repo access attached." },
-    "expect": { "verdict": "live", "contains": ["Posted 3h ago"] }
+    "job": {
+      "posted_at": "2026-12-09T09:00:00Z",
+      "proposals": 6,
+      "interviewing": 0,
+      "hired": 0,
+      "offered": 0,
+      "payment_verified": true,
+      "client_jobs_posted": 1,
+      "client_jobs_with_hires": 0,
+      "client_open_jobs": 1,
+      "client_country": "Germany",
+      "client_timezone": "Europe/Berlin",
+      "text": "Fix the checkout flow in our Next.js 15 store; spec and repo access attached."
+    },
+    "expect": {
+      "verdict": "live",
+      "contains": [
+        "Posted 3h ago"
+      ]
+    }
   },
   {
     "name": "position already filled",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-06T12:00:00Z", "proposals": 155, "interviewing": 0, "invites_sent": 1, "hired": 1, "offered": 0, "freelancers_to_hire": 1, "payment_verified": true, "client_spent": 71000 },
-    "expect": { "verdict": "dead", "contains": ["Already hired 1 of the 1 wanted"] }
+    "job": {
+      "posted_at": "2026-12-06T12:00:00Z",
+      "proposals": 155,
+      "interviewing": 0,
+      "invites_sent": 1,
+      "hired": 1,
+      "offered": 0,
+      "freelancers_to_hire": 1,
+      "payment_verified": true,
+      "client_spent": 71000
+    },
+    "expect": {
+      "verdict": "dead",
+      "contains": [
+        "Already hired 1 of the 1 wanted"
+      ]
+    }
   },
   {
     "name": "abandoned: eight days and nobody contacted",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-01T12:00:00Z", "proposals": 552, "interviewing": 0, "invites_sent": 0, "hired": 0, "offered": 0, "payment_verified": true, "client_spent": 50, "client_jobs_posted": 1 },
-    "expect": { "verdict": "dead", "contains": ["Open 8 days with no interviews, offers or hires"] }
+    "job": {
+      "posted_at": "2026-12-01T12:00:00Z",
+      "proposals": 552,
+      "interviewing": 0,
+      "invites_sent": 0,
+      "hired": 0,
+      "offered": 0,
+      "payment_verified": true,
+      "client_spent": 50,
+      "client_jobs_posted": 1
+    },
+    "expect": {
+      "verdict": "dead",
+      "contains": [
+        "Open 8 days with no interviews, offers or hires"
+      ]
+    }
   },
   {
     "name": "quiet for four days",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-05T12:00:00Z", "proposals": 40, "interviewing": 0, "hired": 0, "offered": 0, "payment_verified": true },
-    "expect": { "verdict": "uncertain", "contains": ["4 days old and nobody interviewed yet"] }
+    "job": {
+      "posted_at": "2026-12-05T12:00:00Z",
+      "proposals": 40,
+      "interviewing": 0,
+      "hired": 0,
+      "offered": 0,
+      "payment_verified": true
+    },
+    "expect": {
+      "verdict": "uncertain",
+      "contains": [
+        "4 days old and nobody interviewed yet"
+      ]
+    }
   },
   {
     "name": "mass interviewing with no hire",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-03T12:00:00Z", "proposals": 93, "interviewing": 23, "invites_sent": 5, "hired": 0, "offered": 0, "payment_verified": true, "client_spent": 1073 },
-    "expect": { "verdict": "dead", "contains": ["23 people interviewed and nobody hired"] }
+    "job": {
+      "posted_at": "2026-12-03T12:00:00Z",
+      "proposals": 93,
+      "interviewing": 23,
+      "invites_sent": 5,
+      "hired": 0,
+      "offered": 0,
+      "payment_verified": true,
+      "client_spent": 1073
+    },
+    "expect": {
+      "verdict": "dead",
+      "contains": [
+        "23 people interviewed and nobody hired"
+      ]
+    }
   },
   {
     "name": "client talking only to the people it invited",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-08T12:00:00Z", "proposals": 89, "interviewing": 30, "invites_sent": 30, "hired": 0, "offered": 0, "payment_verified": true, "client_spent": 66000 },
-    "expect": { "verdict": "dead", "contains": ["Client invited 30 freelancers and is talking to 30"] }
+    "job": {
+      "posted_at": "2026-12-08T12:00:00Z",
+      "proposals": 89,
+      "interviewing": 30,
+      "invites_sent": 30,
+      "hired": 0,
+      "offered": 0,
+      "payment_verified": true,
+      "client_spent": 66000
+    },
+    "expect": {
+      "verdict": "dead",
+      "contains": [
+        "Client invited 30 freelancers and is talking to 30"
+      ]
+    }
   },
   {
     "name": "unverified payment, no spend, silent for four days",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-05T12:00:00Z", "proposals": 159, "interviewing": 0, "hired": 0, "offered": 0, "payment_verified": false, "client_jobs_posted": 1 },
-    "expect": { "verdict": "dead", "contains": ["Payment not verified, no spend on record, and no activity after 3 days"] }
+    "job": {
+      "posted_at": "2026-12-05T12:00:00Z",
+      "proposals": 159,
+      "interviewing": 0,
+      "hired": 0,
+      "offered": 0,
+      "payment_verified": false,
+      "client_jobs_posted": 1
+    },
+    "expect": {
+      "verdict": "dead",
+      "contains": [
+        "Payment not verified, no spend on record, and no activity after 3 days"
+      ]
+    }
   },
   {
     "name": "timezone does not match the country, serial poster",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-08T12:00:00Z", "proposals": 30, "interviewing": 1, "hired": 0, "offered": 0, "payment_verified": true, "client_spent": 7000, "client_jobs_posted": 170, "client_jobs_with_hires": 80, "client_open_jobs": 3, "client_hire_rate": 48, "client_country": "United Kingdom", "client_timezone": "America/Sao_Paulo" },
-    "expect": { "verdict": "ghost-risk", "contains": ["account clock is America/Sao_Paulo", "Posts a lot and hires little: 48% over 170 jobs"] }
+    "job": {
+      "posted_at": "2026-12-08T12:00:00Z",
+      "proposals": 30,
+      "interviewing": 1,
+      "hired": 0,
+      "offered": 0,
+      "payment_verified": true,
+      "client_spent": 7000,
+      "client_jobs_posted": 170,
+      "client_jobs_with_hires": 80,
+      "client_open_jobs": 3,
+      "client_hire_rate": 48,
+      "client_country": "United Kingdom",
+      "client_timezone": "America/Sao_Paulo"
+    },
+    "expect": {
+      "verdict": "ghost-risk",
+      "contains": [
+        "account clock is America/Sao_Paulo",
+        "Posts a lot and hires little: 48% over 170 jobs"
+      ]
+    }
   },
   {
     "name": "Canadian client on Eastern Time is not a mismatch",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-09T08:00:00Z", "proposals": 10, "payment_verified": true, "client_country": "Canada", "client_timezone": "America/New_York" },
-    "expect": { "verdict": "live", "absent": ["account clock"] }
+    "job": {
+      "posted_at": "2026-12-09T08:00:00Z",
+      "proposals": 10,
+      "payment_verified": true,
+      "client_country": "Canada",
+      "client_timezone": "America/New_York"
+    },
+    "expect": {
+      "verdict": "live",
+      "absent": [
+        "account clock"
+      ]
+    }
   },
   {
     "name": "closed six jobs, hired on none",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-08T20:00:00Z", "proposals": 25, "payment_verified": true, "client_jobs_posted": 7, "client_jobs_with_hires": 0, "client_open_jobs": 1, "client_hire_rate": 0 },
-    "expect": { "verdict": "ghost-risk", "contains": ["Client has closed 6 jobs and hired on none"] }
+    "job": {
+      "posted_at": "2026-12-08T20:00:00Z",
+      "proposals": 25,
+      "payment_verified": true,
+      "client_jobs_posted": 7,
+      "client_jobs_with_hires": 0,
+      "client_open_jobs": 1,
+      "client_hire_rate": 0
+    },
+    "expect": {
+      "verdict": "ghost-risk",
+      "contains": [
+        "Client has closed 6 jobs and hired on none"
+      ]
+    }
   },
   {
     "name": "work depends on a tender the client has not won",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-09T06:00:00Z", "proposals": 26, "payment_verified": false, "text": "Next.js portal for a government client. The contract is subject to contract award, expected in Q1." },
-    "expect": { "verdict": "dead", "contains": ["Work depends on a contract the client has not won yet"] }
+    "job": {
+      "posted_at": "2026-12-09T06:00:00Z",
+      "proposals": 26,
+      "payment_verified": false,
+      "text": "Next.js portal for a government client. The contract is subject to contract award, expected in Q1."
+    },
+    "expect": {
+      "verdict": "dead",
+      "contains": [
+        "Work depends on a contract the client has not won yet"
+      ]
+    }
   },
   {
     "name": "fishing language: paid test for a shortlist, pay discussed later",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-08T12:00:00Z", "proposals": 60, "payment_verified": true, "client_jobs_posted": 3, "client_jobs_with_hires": 0, "client_open_jobs": 1, "text": "We will run a paid test with the top 3 applicants. Compensation will be discussed later with the shortlisted candidates." },
-    "expect": { "verdict": "ghost-risk", "contains": ["Paid test for a shortlist before any hire", "Pay left for later"] }
+    "job": {
+      "posted_at": "2026-12-08T12:00:00Z",
+      "proposals": 60,
+      "payment_verified": true,
+      "client_jobs_posted": 3,
+      "client_jobs_with_hires": 0,
+      "client_open_jobs": 1,
+      "text": "We will run a paid test with the top 3 applicants. Compensation will be discussed later with the shortlisted candidates."
+    },
+    "expect": {
+      "verdict": "ghost-risk",
+      "contains": [
+        "Paid test for a shortlist before any hire",
+        "Pay left for later"
+      ]
+    }
   },
   {
     "name": "client already on the ghost list",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "posted_at": "2026-12-09T10:00:00Z", "proposals": 5, "payment_verified": true, "client_id": "1000000001", "known_no_hire_posts": 2, "known_hired_posts": 0 },
-    "expect": { "verdict": "dead", "contains": ["posted here 2 times before and never hired"] }
+    "job": {
+      "posted_at": "2026-12-09T10:00:00Z",
+      "proposals": 5,
+      "payment_verified": true,
+      "client_id": "1000000001",
+      "known_no_hire_posts": 2,
+      "known_hired_posts": 0
+    },
+    "expect": {
+      "verdict": "dead",
+      "contains": [
+        "posted here 2 times before and never hired"
+      ]
+    }
   },
   {
     "name": "connector get result: a whole team posted at once, talking only to invitees",
     "now": "2026-12-09T12:00:00Z",
     "job": {
-      "client_record": { "contracts_active": 0, "contracts_total": 0, "feedback_count": 0, "feedback_score": 0, "hire_rate_percent": 0, "hours_total": 0, "jobs_posted": 5, "jobs_with_hires": 0, "open_jobs": 5 },
-      "data": { "marketplaceJobPosting": {
-        "activityStat": { "jobActivity": { "invitesSent": 32, "totalHired": 0, "totalInvitedToInterview": 28, "totalOffered": 0 } },
-        "clientCompanyPublic": { "country": { "name": "Nigeria" }, "id": "1000000002", "timezone": "Africa/Lagos" },
-        "content": { "title": "Senior Full-Stack Developer (Frontend Focus)", "description": "Own frontend development across the marketplace. This is a fixed-price contract expected to run for less than six months." },
-        "contractTerms": { "contractType": "HOURLY", "experienceLevel": "EXPERT", "personsToHire": 1 },
-        "workFlowState": { "status": "ACTIVE" }
-      } }
+      "client_record": {
+        "contracts_active": 0,
+        "contracts_total": 0,
+        "feedback_count": 0,
+        "feedback_score": 0,
+        "hire_rate_percent": 0,
+        "hours_total": 0,
+        "jobs_posted": 5,
+        "jobs_with_hires": 0,
+        "open_jobs": 5
+      },
+      "data": {
+        "marketplaceJobPosting": {
+          "activityStat": {
+            "jobActivity": {
+              "invitesSent": 32,
+              "totalHired": 0,
+              "totalInvitedToInterview": 28,
+              "totalOffered": 0
+            }
+          },
+          "clientCompanyPublic": {
+            "country": {
+              "name": "Nigeria"
+            },
+            "id": "1000000002",
+            "timezone": "Africa/Lagos"
+          },
+          "content": {
+            "title": "Senior Full-Stack Developer (Frontend Focus)",
+            "description": "Own frontend development across the marketplace. This is a fixed-price contract expected to run for less than six months."
+          },
+          "contractTerms": {
+            "contractType": "HOURLY",
+            "experienceLevel": "EXPERT",
+            "personsToHire": 1
+          },
+          "workFlowState": {
+            "status": "ACTIVE"
+          }
+        }
+      }
     },
-    "expect": { "verdict": "dead", "contains": ["Client invited 32 freelancers and is talking to 28", "5 jobs open at once with no hiring history", "Posted as hourly but the text says fixed price"] }
+    "expect": {
+      "verdict": "dead",
+      "contains": [
+        "Client invited 32 freelancers and is talking to 28",
+        "5 jobs open at once with no hiring history",
+        "Posted as hourly but the text says fixed price"
+      ]
+    }
   },
   {
     "name": "connector search item from a proven client, fresh",
     "now": "2026-12-09T12:00:00Z",
-    "job": { "search": { "budget": "60.00–90.00/hr", "client": { "country": "United Kingdom", "rating": 5, "total_posted_jobs": 45, "total_reviews": 22, "total_spent": "$49,310.00", "verification_status": "VERIFIED" }, "created_date": "2026-12-09T07:49:50.581Z", "experience_level": "expert", "id": "1", "job_activity": { "invited_to_interview": 0, "invites_sent": 0, "total_hired": 0, "total_offered": 0 }, "job_type": "hourly", "proposal_count": 39, "title": "Senior engineer to migrate a live Next.js platform" } },
-    "expect": { "verdict": "live", "contains": ["Client has spent $49,310", "Rated 5.0 by 22 freelancers"] }
+    "job": {
+      "search": {
+        "budget": "60.00–90.00/hr",
+        "client": {
+          "country": "United Kingdom",
+          "rating": 5,
+          "total_posted_jobs": 45,
+          "total_reviews": 22,
+          "total_spent": "$49,310.00",
+          "verification_status": "VERIFIED"
+        },
+        "created_date": "2026-12-09T07:49:50.581Z",
+        "experience_level": "expert",
+        "id": "1",
+        "job_activity": {
+          "invited_to_interview": 0,
+          "invites_sent": 0,
+          "total_hired": 0,
+          "total_offered": 0
+        },
+        "job_type": "hourly",
+        "proposal_count": 39,
+        "title": "Senior engineer to migrate a live Next.js platform"
+      }
+    },
+    "expect": {
+      "verdict": "live",
+      "contains": [
+        "Client has spent $49,310",
+        "Rated 5.0 by 22 freelancers"
+      ]
+    }
+  },
+  {
+    "name": "connector get result with no date: age read from the job id",
+    "now": "2026-12-09T12:00:00Z",
+    "job": {
+      "client_record": {
+        "jobs_posted": 3,
+        "jobs_with_hires": 2,
+        "open_jobs": 1,
+        "hire_rate_percent": 67,
+        "feedback_count": 2
+      },
+      "data": {
+        "marketplaceJobPosting": {
+          "id": "2127734452812513280",
+          "activityStat": {
+            "jobActivity": {
+              "invitesSent": 0,
+              "totalHired": 0,
+              "totalInvitedToInterview": 0,
+              "totalOffered": 0
+            }
+          },
+          "clientCompanyPublic": {
+            "country": {
+              "name": "Australia"
+            },
+            "id": "1000000003",
+            "timezone": "Australia/Sydney"
+          },
+          "content": {
+            "title": "Next.js marketing site",
+            "description": "Build five pages from our Figma file."
+          },
+          "contractTerms": {
+            "contractType": "FIXED",
+            "experienceLevel": "INTERMEDIATE",
+            "personsToHire": 1
+          }
+        }
+      }
+    },
+    "expect": {
+      "verdict": "dead",
+      "contains": [
+        "Open 8 days with no interviews, offers or hires"
+      ]
+    }
   }
 ]

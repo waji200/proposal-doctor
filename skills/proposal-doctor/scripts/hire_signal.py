@@ -27,7 +27,7 @@ FIELDS = (
     "client_jobs_with_hires", "client_hire_rate", "client_open_jobs", "client_feedback_count",
     "client_rating", "client_country", "client_timezone", "client_last_contract_year",
     "client_id", "known_no_hire_posts", "known_hired_posts", "job_type", "budget_min",
-    "budget_max", "experience_level", "text",
+    "budget_max", "experience_level", "text", "job_id",
 )
 
 # Where clients in each country keep their clock: the gap check compares January and July offsets against these.
@@ -198,6 +198,7 @@ def normalize(raw: dict) -> dict:
                 out[k] = raw[k]
         return out
     out = {k: raw.get(k) for k in FIELDS}
+    out["job_id"] = raw.get("job_id")
     # search result item
     if "job_activity" in raw or "proposal_count" in raw or "created_date" in raw:
         ja = raw.get("job_activity") or {}
@@ -205,7 +206,7 @@ def normalize(raw: dict) -> dict:
         lo, hi = _budget(raw.get("budget"))
         out.update({k: v for k, v in {
             "posted_at": raw.get("created_date") or raw.get("published_date"),
-            "proposals": _int(raw.get("proposal_count")),
+            "proposals": _int(raw.get("proposal_count")), "job_id": raw.get("id"),
             "interviewing": _int(ja.get("invited_to_interview")), "invites_sent": _int(ja.get("invites_sent")),
             "hired": _int(ja.get("total_hired")), "offered": _int(ja.get("total_offered")),
             "freelancers_to_hire": _int(raw.get("freelancers_to_hire")),
@@ -240,8 +241,26 @@ def normalize(raw: dict) -> dict:
             "job_type": (terms.get("contractType") or "").lower() or None,
             "experience_level": (terms.get("experienceLevel") or "").lower() or None,
             "text": f"{_dig(post, 'content', 'title') or ''}\n{_dig(post, 'content', 'description') or ''}",
+            "job_id": post.get("id"),
         }.items() if v is not None})
     return out
+
+
+# Upwork job and proposal ids are snowflake ids: (id >> 22) is milliseconds since this epoch. Observed on
+# December 2026 job ids, where it matched the posting time to within a second; not documented by Upwork.
+SNOWFLAKE_EPOCH_MS = 1288834975055
+
+
+def posted_from_id(job_id):
+    """Posting time read from an Upwork job id, as an ISO string, or None."""
+    try:
+        n = int(str(job_id).strip())
+    except (TypeError, ValueError):
+        return None
+    if n < 10**17:
+        return None
+    t = datetime.fromtimestamp(((n >> 22) + SNOWFLAKE_EPOCH_MS) / 1000, timezone.utc)
+    return t.isoformat().replace("+00:00", "Z") if 2015 <= t.year <= 2100 else None
 
 
 def _parse_time(s):
@@ -288,7 +307,7 @@ def assess(raw: dict, now: datetime | None = None) -> dict:
     good: list[tuple[int, str]] = []
     info: list[str] = []
 
-    posted = _parse_time(j.get("posted_at"))
+    posted = _parse_time(j.get("posted_at")) or _parse_time(posted_from_id(j.get("job_id")))
     age = (now - posted).total_seconds() / 86400 if posted else None
     iv, inv = j.get("interviewing") or 0, j.get("invites_sent") or 0
     hired, offered = j.get("hired") or 0, j.get("offered") or 0
