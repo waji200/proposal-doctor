@@ -251,7 +251,7 @@ def normalize(raw: dict) -> dict:
 
 
 # Upwork job and proposal ids are snowflake ids: (id >> 22) is milliseconds since this epoch. Observed on
-# December 2026 job ids, where it matched the posting time to within a second; not documented by Upwork.
+# job ids from October to December 2026, where it matched the posting time to within a second; not documented by Upwork.
 SNOWFLAKE_EPOCH_MS = 1288834975055
 
 
