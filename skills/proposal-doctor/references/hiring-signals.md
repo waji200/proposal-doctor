@@ -14,6 +14,9 @@ August 2025 to November 2026):
 - The client opened the proposal on 9 of 73 (12%). Most bids were never in play.
 - The 4 posts that hired closed 1, 2, 13 and 19 days after the bid. The 3 filled
   elsewhere closed 7, 7 and 13 days after it. Expired posts sat about 31 days.
+- Speed counted as much as selection. Of the 9 proposals clients opened, 6 went in within
+  about 1.2 hours of posting. Bids sent within an hour went to posts that hired 4 times in
+  20; bids sent later, 3 times in 53.
 
 From an 81-post market sample (Next.js and Three.js searches, posted 31 October to
 9 December 2026, read through the connector on 9 December):
@@ -45,6 +48,10 @@ From the connector, use both calls when you can:
   personsToHire), the full description, and `client_work_history`.
 
 The get result has no posting date and may omit spend, so merge it with the search item.
+If only the job id is at hand, it carries the date: Upwork ids are snowflake ids, so the
+posting time is `(id >> 22) + 1288834975055` milliseconds since 1970. This matched the
+posting time to within a second on December 2026 jobs; Upwork does not document it, so
+prefer a real date when there is one. The script falls back to it automatically.
 Without a connector, read the same things off the job page: posted, proposals,
 interviewing, invites sent, hires, payment verified, total spent, hire rate, jobs posted,
 open jobs, the client's local time.
