@@ -29,6 +29,13 @@ page.
 Use these for direction ("earlier is better", "stock phrases cost replies"), never for the
 exact numbers.
 
+## The author's own data (small, direct, one niche)
+
+| Source | Used for | Caveats |
+|---|---|---|
+| The author's 73 closed Upwork proposals, August 2025 to November 2026, with close reasons and the client record read through the Upwork connector | Base rate of no-hire posts (90%), how fast filled posts close, timezone and client-history signals in `hiring-signals.md` | One Top Rated Plus web developer bidding on Next.js, React and Three.js posts. Seven hires in total, so every rate has wide error bars. |
+| An 81-post Next.js and Three.js market sample read through the connector on 9 December 2026 | Already-filled posts still open, payment-unverified posts never hiring, silent posts after 3+ days | Activity at one moment, not final outcomes. Two search terms. |
+
 ## Practitioner and commentary (useful, unmeasured)
 
 | Source | Used for |

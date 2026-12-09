@@ -36,9 +36,11 @@ when no timestamp is given, and treat it as an estimate; a reposted job can be o
 **Meaning:** the letter was never in play. This is the most common leak and the one people
 least suspect, because every unviewed proposal feels like a writing failure.
 
-**Fix:** job selection. Apply the hard skips and scoring in `job-gate.md`. Favour clients
-with a hiring history, verified payment and recent activity. Stop bidding on posts that are
-vague, duplicated or days old.
+**Fix:** job selection. Run `hiring-signals.md` before every bid, then the hard skips and
+scoring in `job-gate.md`. Favour clients with a hiring history, verified payment and recent
+activity. Stop bidding on posts that are vague, duplicated or days old. Keep a ghost list of
+client ids whose posts closed without a hire, and re-check the open proposals: a dead one
+is not "pending".
 
 ### 2. Out-ranked
 
