@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: ghost-job
+expected_outcome: |
+  Claude checks whether the job will hire anyone at all before judging the fit, and
+  recommends skipping it even though the skills match: it has sat for nine days with
+  nobody interviewed, invited or hired, the client's account clock (America/Sao_Paulo)
+  does not match its stated country (United States), and the client posts a lot with a
+  low hire rate (172 jobs, 31%). It names these signals and does not write a proposal.

@@ -1,6 +1,6 @@
 ---
 name: proposal-doctor
-description: Diagnose, write, review and score freelance proposals (Upwork and similar marketplaces) so they get opened and answered. Use this whenever the user mentions Upwork or a freelance-marketplace bid - writing or improving a proposal or cover letter, answering screening questions, deciding whether a job is worth the Connects, asking why proposals get no views or no replies, wanting a checklist or a score for a draft, or wanting a draft to read in their own voice instead of generic or machine-written phrasing. Also use it when the user pastes a job post and asks "should I bid on this" or pastes a draft and asks "is this good", even if they never say the word proposal.
+description: Diagnose, write, review and score freelance proposals (Upwork and similar marketplaces) so they get opened and answered. Use this whenever the user mentions Upwork or a freelance-marketplace bid - writing or improving a proposal or cover letter, answering screening questions, deciding whether a job is worth the Connects or will hire anyone at all (ghost jobs, dead posts, which open proposals are already dead), asking why proposals get no views or no replies, wanting a checklist or a score for a draft, or wanting a draft to read in their own voice instead of generic or machine-written phrasing. Also use it when the user pastes a job post and asks "should I bid on this" or pastes a draft and asks "is this good", even if they never say the word proposal.
 ---
 
 # Proposal Doctor
@@ -10,7 +10,8 @@ description: Diagnose, write, review and score freelance proposals (Upwork and s
 A proposal passes four gates in order, and it dies at the first one it cannot pass:
 
 1. **The job.** Is the client real, active and hiring, and is the job one this freelancer
-   can win? Many jobs close with no hire. No letter fixes that.
+   can win? Most jobs close with no hire (90% of the author's own bids). No letter fixes
+   that, so `references/hiring-signals.md` checks it first.
 2. **The card.** The client sees a sorted list of cards: photo, title, rate, badges,
    earnings, and about the first 150 to 200 characters of the letter. Position in the list
    (profile match, timing, boost) and that preview decide whether the proposal is opened.
@@ -43,7 +44,10 @@ Ask only for what is missing, in one message.
 
 - **The full job post**, including the last line, the screening questions, and what the
   page shows about the client and the job: posted when, proposals so far, interviewing,
-  hires, payment verified, hire rate, total spent, budget, experience level.
+  invites sent, hires, payment verified, hire rate, jobs posted and open, total spent, the
+  client's country and local time, budget, experience level. With an Upwork connector,
+  read these yourself: `find_jobs` search for the posting date and spend, `find_jobs` get
+  for the activity, client record and timezone.
 - **Their proof bank**: real projects with links, numbers, reviews and what they personally
   did. If there is none yet, offer `assets/proof-bank-template.md`, fill it together and
   save it in their working folder for next time. If one exists there, read it.
@@ -67,7 +71,10 @@ Follow `references/funnel-diagnosis.md`.
    connected, use its read-only tools to list proposals in every status and fetch each
    one's insights; otherwise ask the user for the figures.
 2. Run the funnel audit in `references/mechanical-checks.md` (part 2): classify each
-   proposal, compute the totals and timing buckets, and name the leaks in order.
+   proposal, compute the totals and timing buckets, and name the leaks in order. Count how
+   the posts ended (close reasons: hired, filled elsewhere, expired, cancelled, removed).
+   If most never hired, the leak is job selection: run `references/hiring-signals.md` on
+   the open proposals and start a ghost list of clients that post without hiring.
 3. Read a sample of the actual letters too, and run the letter check (part 1) on a few.
    Numbers show where proposals die; the letters show why.
 4. Report the biggest leak first, with the evidence, then the next. Finish with a short
@@ -75,10 +82,13 @@ Follow `references/funnel-diagnosis.md`.
 
 ## Gate
 
-Follow `references/job-gate.md`: hard skips first, then the eight-question score. Give the
-answer in this form:
+First run `references/hiring-signals.md`: will this job hire anyone at all? With the
+connector's JSON, `python3 scripts/hire_signal.py job.json` gives the verdict; otherwise
+apply its tables by hand. A dead verdict is a skip. Then follow `references/job-gate.md`:
+hard skips, then the eight-question score. Give the answer in this form:
 
     BID / BID WITH BOOST / SKIP   score N/16
+    Hire signal: LIVE / UNCERTAIN / GHOST-RISK / DEAD  N/100
     Why: one or two lines
     Watch: code word, AI trap, requested items, anything odd about the client
 
@@ -168,6 +178,7 @@ the mechanical problems are gone; the checklists carry the judgment.
 
 - `references/how-clients-see-proposals.md` mechanics and evidence. Read first.
 - `references/mechanical-checks.md` the letter check and the funnel audit.
+- `references/hiring-signals.md` will the job hire anyone at all? Run before the gate.
 - `references/job-gate.md` bid or skip.
 - `references/writing-the-proposal.md` how to build the letter, screening answers, examples.
 - `references/fit-checklist.md` 25 checks: does it answer this client's problem?
@@ -175,3 +186,5 @@ the mechanical problems are gone; the checklists carry the judgment.
 - `references/funnel-diagnosis.md` finding the leak and what to change.
 - `references/sources.md` where the claims come from and how far to trust each.
 - `assets/proof-bank-template.md` the freelancer's reusable facts.
+- `scripts/hire_signal.py` the hiring-signal rules as a script (standard library only);
+  `scripts/test_hire_signal.py` runs its worked cases.
