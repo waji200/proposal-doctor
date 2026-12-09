@@ -51,8 +51,9 @@ From the connector, use both calls when you can:
 The get result has no posting date and may omit spend, so merge it with the search item.
 If only the job id is at hand, it carries the date: Upwork ids are snowflake ids, so the
 posting time is `(id >> 22) + 1288834975055` milliseconds since 1970. This matched the
-posting time to within a second on December 2026 jobs; Upwork does not document it, so
-prefer a real date when there is one. The script falls back to it automatically.
+posting time to within a second on five jobs posted from October to December 2026.
+Upwork does not document it, so prefer a real date when there is one. The script falls
+back to it automatically.
 Without a connector, read the same things off the job page: posted, proposals,
 interviewing, invites sent, hires, payment verified, total spent, hire rate, jobs posted,
 open jobs, the client's local time.
