@@ -14,7 +14,8 @@ It finds the gate where your proposals are dying and fixes that one first.
 ## What you can ask it
 
 - "I've sent 20 proposals this month, one view, no replies. What am I doing wrong?" It reads your numbers and tells you whether the problem is job selection, timing, your profile or the letter.
-- "Should I bid on this?" with a job post pasted in. You get bid, bid with boost, or skip, a score out of 16, and the reason.
+- "Should I bid on this?" with a job post pasted in. It first checks whether the job will hire anyone at all (most don't: 90% of the author's own bids went to posts that closed with no hire), then gives bid, bid with boost, or skip, a score out of 16, and the reason.
+- "Which of my open proposals are already dead?" With the Upwork connector it reads each job's activity and client record and marks the ones that are filled, abandoned or from clients who post without hiring.
 - "Write a proposal for this job." It asks for your own rough take on the job first, so the letter carries what you know and sounds like you, then drafts the letter and the screening answers.
 - "Is this proposal any good?" with your draft. You get what the client sees before clicking, scores, the top three fixes and a rewrite that keeps your facts.
 - "Make this sound less like ChatGPT." It removes stock phrases and machine-writing habits, and tells you if the real problem is fit rather than wording.
@@ -26,6 +27,7 @@ skills/proposal-doctor/
   SKILL.md                     the workflow Claude follows
   references/
     how-clients-see-proposals.md   ranking, preview, boosts, timing, with how far to trust each claim
+    hiring-signals.md              will this job hire anyone? live / uncertain / ghost-risk / dead
     job-gate.md                    hard skips and an 8-question bid-or-skip score
     writing-the-proposal.md        building the letter and screening answers, with worked examples
     fit-checklist.md               25 checks: does it answer this client's problem?
@@ -35,7 +37,10 @@ skills/proposal-doctor/
     sources.md                     every source, with its caveats
   assets/
     proof-bank-template.md     your reusable facts, so nothing gets invented
-evals/                         three test cases for claude plugin eval
+  scripts/
+    hire_signal.py             the hiring-signal rules on Upwork connector JSON (standard library only)
+    test_hire_signal.py        runs the worked cases in hire_signal_cases.json
+evals/                         four test cases for claude plugin eval
 ```
 
 ## Install

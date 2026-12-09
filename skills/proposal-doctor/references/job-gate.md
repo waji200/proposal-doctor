@@ -4,12 +4,16 @@ Run this before writing a word. The cheapest way to raise a view rate is to stop
 proposals that could never have been viewed. A skipped job costs nothing; a bad bid costs
 Connects, an hour, and a little more belief that "proposals don't work".
 
+Start with `hiring-signals.md`: it decides whether the job will hire anyone at all, and
+most will not. Everything below assumes it did not come back dead.
+
 Collect from the job page (or the Upwork connector, if one is available):
 
 - posted how long ago, and "last viewed by client" if shown
 - number of proposals, interviewing, invites sent, hires
-- client: payment verified, hire rate, total spent, average hourly rate paid, country,
-  reviews left by freelancers (these often contain the client's first name)
+- client: payment verified, hire rate, jobs posted and open, total spent, average hourly
+  rate paid, country and local time (timezone), reviews left by freelancers (these often
+  contain the client's first name)
 - budget or hourly range, experience level (Entry / Intermediate / Expert), Connects cost
 - every screening question, and any instruction hidden in the description
 
@@ -17,7 +21,11 @@ Collect from the job page (or the Upwork connector, if one is available):
 
 Any one of these means skip, however good the job sounds.
 
-1. **The job already shows a hire**, or five or more people being interviewed.
+1. **The hire signal is dead** (`hiring-signals.md`): already filled, a week with nobody
+   interviewed, 15+ interviewing and no hire, work that depends on a contract the client
+   has not won, an unverified client with no spend and no activity, or a client on the
+   ghost list. Also skip when five or more are already interviewing on a post over a day
+   old: the client has its shortlist.
 2. **The honest answer to a required screening question is "no" or "not really".** Answering
    "I haven't, but..." to a question that asks for proof is a wasted bid.
 3. **Dead client signals together**: payment unverified, hire rate under 30% across several
@@ -40,7 +48,7 @@ Two points each. Give 2 for a clear yes, 1 for partly, 0 for no.
 |---|---|---|
 | 1 | Posted under 6 hours ago (2 = under 1 hour)? | Early proposals get opened; late ones join a long list. |
 | 2 | Fewer than 20 proposals (2 = fewer than 10)? | Clients open a handful. Fewer rivals, more chance of being one of them. |
-| 3 | Client has hired before: hire rate 50%+ and real spend? | Past hiring is the best predictor of hiring now. |
+| 3 | Client has hired before: hire rate 50%+ and real spend? (A live hire signal is a 2, ghost-risk a 0.) | Past hiring is the best predictor of hiring now. |
 | 4 | Job's main skill is in the profile title or top five skills? | Best match sorts on profile fit before the letter is read. |
 | 5 | One proof of the **same problem** exists, with a link, number or review? | Same problem beats same framework. |
 | 6 | Rate or bid sits inside the client's stated range? | Outside the range reads as either too junior or too dear. |
